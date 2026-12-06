@@ -1,13 +1,13 @@
 # Relia: Binance Agent ID Hackathon submission writeup
 
-Draft prepared 2026-12-04 for Dexter's approval. Bracketed items are filled at deploy time. Nothing here has been submitted.
+Draft prepared 2026-12-04 for Dexter's approval. Deploy fields filled 2026-12-06 after the mainnet launch. Nothing here has been submitted yet.
 
 ## Submission fields (as required by the official announcement)
 
 - **Project name:** Relia
-- **Website:** [TO FILL AT DEPLOY: public page URL, GitHub Pages]
-- **Contract address (BNB Chain mainnet):** [TO FILL AT DEPLOY]
-- **Source code:** [TO FILL AT DEPLOY: public GitHub repo URL], contract verified and open-sourced on BscScan
+- **Website:** https://heisdave.github.io/relia/
+- **Contract address (BNB Chain mainnet):** 0xa2d64Ef1939F5876fA4d900766aF614AfCB1a13D
+- **Source code:** https://github.com/Heisdave/relia, contract verified and open-sourced on BscScan
 - **Builder:** Dexter (Heisdave01), holder of Agent ID heisdave.ai
 
 ## One line

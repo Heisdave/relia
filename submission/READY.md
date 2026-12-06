@@ -1,6 +1,21 @@
 # Relia submission: READY sheet
 
-Prepared Fri 2026-12-04 (background, while Dexter is in exams). Nothing deployed, nothing spent, nothing submitted. Deadline for everything below: **Wed 9 Dec 2026, 08:00 UTC**.
+Prepared Fri 2026-12-04 (background, while Dexter is in exams). Deadline for everything below: **Wed 9 Dec 2026, 08:00 UTC**.
+
+## CURRENT STATE: DEPLOYED AND LIVE (updated Sun 2026-12-06, about 01:20 WAT)
+
+Dexter approved and the launch steps ran on the night of Sat 5 to Sun 6 Dec 2026:
+
+- **Contract live on BNB Chain mainnet:** `0xa2d64Ef1939F5876fA4d900766aF614AfCB1a13D`
+  Deploy tx: `0x0ee55b79eee0bd9714810e14d51f8d56253c01d4f3294c5fa44106ca0332943a`. Constructor argument (Agent ID registry): `0x60b9262456de011f7d15a54cdd8c48baaa8b022f`. Read back on chain after deploy: `agentId()` returns the registry, `nextJobId` = 1, `holdsAgentId` true for Dexter's Agentic Wallet. Gas used: 1,543,221 (about 0.000077 BNB at 0.05 Gwei).
+- **BscScan verification: DONE.** No BscScan API key exists in the project or environment, so verification went through Sourcify API v2 (keyless): result **exact match** on creation and runtime bytecode (matchId 60991052, verified 2026-12-06T00:21:03Z). Sourcify forwarded the verification to Etherscan, and BscScan now serves the verified source and ABI for the address: confirmed through Etherscan's own keyless API route (ContractName AgentWorkEscrow, compiler v0.8.28+commit.7893614a, optimisation on, 200 runs, constructor arguments correct). Explorer link: https://bscscan.com/address/0xa2d64Ef1939F5876fA4d900766aF614AfCB1a13D
+- **Public repo: LIVE.** https://github.com/Heisdave/relia (public, main branch). Standing key-leak check ran before the push and passed: the only private key in the project sits in `keys.local.json`, which is excluded by `.gitignore` (`*.local.json`, `.env*`, `node_modules/`, `artifacts/`, `cache/`) and was confirmed absent from the staged file list and from the commit. No API keys or secrets anywhere in the pushed content; the only `privateKey` string in the repo is an identifier inside the bundled ethers.js library file.
+- **Public page: LIVE.** https://heisdave.github.io/relia/ (GitHub Pages, gh-pages branch serving the `web/` files). `web/config.js` now points at BNB Chain mainnet: chainId 56, escrow `0xa2d64Ef1939F5876fA4d900766aF614AfCB1a13D`, Agent ID `0x60b9262456de011f7d15a54cdd8c48baaa8b022f`, public BSC RPC. Verified by fetching the page and its config over HTTP (200, correct address) and by running the page's own read calls against its configured RPC: workerCount 0, nextJobId 1, holdsAgentId(Dexter) true. Browser-side rendering was not re-run in a live browser; the page code is unchanged from the locally verified build except the config values.
+- **Budget change from Dexter (Sat night):** the 0.2 to 0.5 BNB seed pot and the 0.01 BNB gas ceiling in sections 2 and 3 were superseded. Dexter capped his funding at about $0.20 of BNB. The wallet was funded to about 0.0006 BNB total; about 0.00035 BNB remains in the Agentic Wallet for the first dust-sized jobs (about 0.0001 BNB each). Jobs start small and the circle brings its own dust. The eligibility plan in section 3 stands in shape, with job sizes cut to dust level.
+
+**Still Dexter's steps, in order:** (1) post the first small jobs from the Agentic Wallet (Developer Mode is on; check it and the preview before each call, per his standing rule), (2) send the circle call (draft in section 3, cut job prices to dust level), (3) submit the project through the official announcement post's "Submit Project Now" button before Wed 9 Dec 08:00 UTC, using `submission-writeup.md` (deploy fields now filled).
+
+The sections below are the pre-deploy preparation record, kept for reference. Where they say "nothing deployed" or quote the old budget asks, the state block above governs.
 
 ## What is prepared
 
