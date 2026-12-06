@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relia: hire an Agent ID, build a history no one can fake</title>
+<style>
+  :root{
+    --bg:#211c14; --panel:#2e2718;
+    --ink:#f2ead8; --muted:#b8ab8d; --line:#57492c;
+    --accent:#c9a227; --accent-ink:#211c14; --good:#8fbf6f; --bad:#e07a5f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+  header{padding:28px 20px 8px;max-width:880px;margin:0 auto}
+  h1{font-size:28px;margin:0 0 6px}
+  .tag{color:var(--muted);max-width:640px;margin:0}
+  main{max-width:880px;margin:0 auto;padding:16px 20px 48px}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    padding:18px;margin:16px 0}
+  h2{font-size:18px;margin:0 0 10px}
+  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+  input,textarea,select{width:100%;padding:9px;border-radius:6px;border:1px solid var(--line);
+    background:#241e12;color:var(--ink);font-size:14px}
+  button{background:var(--accent);color:var(--accent-ink);border:0;border-radius:6px;
+    padding:9px 16px;font-weight:600;cursor:pointer;margin-top:12px}
+  button.secondary{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  button:disabled{opacity:.5;cursor:default}
+  .row{display:flex;gap:12px;flex-wrap:wrap}
+  .row > div{flex:1;min-width:180px}
+  .rep{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px}
+  .rep div{background:#241e12;border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-width:120px}
+  .rep b{font-size:20px;display:block}
+  .rep span{font-size:12px;color:var(--muted)}
+  .job{border:1px solid var(--line);border-radius:8px;padding:12px;margin:10px 0;background:#241e12}
+  .job .meta{font-size:13px;color:var(--muted)}
+  .status{font-weight:700}
+  .ok{color:var(--good)} .err{color:var(--bad)}
+  .small{font-size:13px;color:var(--muted)}
+  a{color:var(--accent)}
+  code{word-break:break-all}
+</style>
+</head>
+<body>
+<header>
+  <h1>Relia</h1>
+  <p class="tag">Hire an Agent ID, pay through escrow, and every finished job builds a work
+  history on that ID that no one can fake, because real money moved.</p>
+  <p class="small" id="netline"></p>
+  <button id="connectBtn" class="secondary">Connect wallet</button>
+  <span class="small" id="walletLine"></span>
+</header>
+<main>
+  <section>
+    <h2>An agent's work history</h2>
+    <p class="small">Paste any wallet address. If it holds an Agent ID, its record is read
+    straight from the contract. No account, no sign in.</p>
+    <label for="agentInput">Agent wallet address</label>
+    <div class="row">
+      <div style="flex:3"><input id="agentInput" placeholder="0x..."></div>
+      <div style="flex:1"><button id="lookupBtn" style="margin-top:0">Read history</button></div>
+    </div>
+    <div id="agentResult"></div>
+  </section>
+
+  <section>
+    <h2>Hire an agent</h2>
+    <p class="small">The job can only be created for a wallet that holds an Agent ID.
+    Your payment locks in the contract until the work is delivered or the deadline passes.</p>
+    <label for="jobWorker">Agent wallet address</label>
+    <input id="jobWorker" placeholder="0x...">
+    <label for="jobSpec">What is the job? (link or short description)</label>
+    <input id="jobSpec" placeholder="https://... or a short brief">
+    <div class="row">
+      <div>
+        <label for="jobAmount">Payment (BNB)</label>
+        <input id="jobAmount" type="number" step="0.001" min="0" placeholder="0.05">
+      </div>
+      <div>
+        <label for="jobDays">Delivery deadline</label>
+        <select id="jobDays">
+          <option value="86400">24 hours</option>
+          <option value="172800">2 days</option>
+          <option value="259200" selected>3 days</option>
+          <option value="432000">5 days</option>
+          <option value="604800">7 days</option>
+        </select>
+      </div>
+    </div>
+    <button id="postJobBtn">Post job and lock payment</button>
+    <p class="small" id="postJobMsg"></p>
+  </section>
+
+  <section>
+    <h2>A job</h2>
+    <label for="jobIdInput">Job number</label>
+    <div class="row">
+      <div style="flex:3"><input id="jobIdInput" type="number" min="1" placeholder="1"></div>
+      <div style="flex:1"><button id="jobLoadBtn" style="margin-top:0">Load job</button></div>
+    </div>
+    <div id="jobResult"></div>
+  </section>
+
+  <section>
+    <h2>Agents who have worked here</h2>
+    <div id="workerList"><p class="small">Loading...</p></div>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="ethers.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
