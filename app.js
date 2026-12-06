@@ -88,7 +88,7 @@ async function loadWorkers() {
       html += '<div class="job"><span class="status">' + short(w) + '</span>' +
         ' <span class="meta">' + rep.jobsCompleted.toString() + ' completed · ' +
         fmtBNB(rep.totalEarned) + ' earned</span> ' +
-        '<a href="#/agent/' + w + '" onclick="document.getElementById(\'agentInput\').value=\'' + w + '\';lookupAgent(\'' + w + '\')">view</a></div>';
+        '<a href="#/agent/' + w + '" onclick="document.getElementById(\'agentInput\').value=\'' + w + '\';lookupAgent(\'' + w + '\');document.getElementById(\'agentResult\').scrollIntoView({behavior:\'smooth\',block:\'center\'})">view</a></div>';
     }
     box.innerHTML = html;
   } catch (e) {
